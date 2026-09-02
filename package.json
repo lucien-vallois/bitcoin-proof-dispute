@@ -1,0 +1,82 @@
+{
+  "name": "bitcoin-proof-dispute",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first P2P escrow for Bitcoin proof disputes using on-chain ownership checks and M-of-N oracle attestations",
+  "type": "module",
+  "packageManager": "npm@10.9.8",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "compile": "hardhat build && node frontend/scripts/generate-abis.js",
+    "test": "hardhat test",
+    "test:coverage": "hardhat test --coverage",
+    "gas:snapshot": "hardhat test --gas-stats --gas-stats-json docs/gas-snapshot.json",
+    "deploy:amoy": "hardhat run scripts/deploy.cjs --network polygonAmoy",
+    "deploy:localhost": "hardhat run scripts/deploy.cjs --network localhost",
+    "node": "hardhat node",
+    "lint": "solhint contracts/**/*.sol",
+    "check": "npm run compile && npm test && npm run lint && npm --prefix frontend test && npm --prefix frontend run lint && npm run frontend:build",
+    "proof:generate": "hardhat run --no-compile scripts/generateBitcoinProof.cjs --network localhost",
+    "proof:generate:amoy": "hardhat run --no-compile scripts/generateBitcoinProof.cjs --network polygonAmoy",
+    "oracle:attest": "hardhat run --no-compile scripts/oracle-attest.cjs --network localhost",
+    "oracle:attest:amoy": "hardhat run --no-compile scripts/oracle-attest.cjs --network polygonAmoy",
+    "oracle:admin": "hardhat run --no-compile scripts/oracle-admin.cjs --network localhost",
+    "oracle:admin:amoy": "hardhat run --no-compile scripts/oracle-admin.cjs --network polygonAmoy",
+    "monitor": "hardhat run --no-compile scripts/monitor-disputes.cjs --network localhost",
+    "monitor:amoy": "hardhat run --no-compile scripts/monitor-disputes.cjs --network polygonAmoy",
+    "frontend:install": "npm --prefix frontend ci",
+    "frontend:test": "npm --prefix frontend test",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:smoke": "node scripts/frontend-smoke.cjs",
+    "frontend:generate-abis": "node frontend/scripts/generate-abis.js"
+  },
+  "keywords": [
+    "solidity",
+    "smart-contracts",
+    "bitcoin",
+    "dispute-resolution",
+    "escrow",
+    "oracle",
+    "bitcoin-signature",
+    "polygon"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucien-vallois/bitcoin-proof-dispute.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lucien-vallois/bitcoin-proof-dispute/issues"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.0.13",
+    "@nomicfoundation/hardhat-ethers-chai-matchers": "^3.0.10",
+    "@nomicfoundation/hardhat-mocha": "^3.0.21",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.10",
+    "chai": "^6.2.2",
+    "dotenv": "^17.4.2",
+    "hardhat": "^3.15.0",
+    "mocha": "^11.7.6",
+    "playwright": "^1.61.0",
+    "solhint": "^6.2.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "ethers": "^6.9.0"
+  },
+  "overrides": {
+    "minimatch@9.0.9": {
+      "brace-expansion": "2.1.4"
+    },
+    "ethers": {
+      "ws": "8.21.0"
+    },
+    "mocha": {
+      "diff": "9.0.0",
+      "serialize-javascript": "7.0.5"
+    }
+  }
+}

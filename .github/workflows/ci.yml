@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+
+      - name: Use pinned npm
+        run: |
+          NPM_VERSION="$(node -p "require('./package.json').packageManager.split('@').pop()")"
+          npm install -g "npm@$NPM_VERSION"
+
+      - name: Show runtime
+        run: node --version && npm --version
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
+
+      - name: Compile contracts and regenerate ABI
+        run: npm run compile
+
+      - name: Test contracts
+        run: npm test
+
+      - name: Coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solidity-coverage
+          path: coverage/
+          if-no-files-found: ignore
+
+      - name: Gas snapshot
+        run: npm run gas:snapshot
+
+      - name: Check generated files are committed
+        run: git diff --exit-code -- frontend/src/abis/DisputeResolver.json docs/gas-snapshot.json
+
+      - name: Upload gas snapshot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gas-snapshot
+          path: docs/gas-snapshot.json
+          if-no-files-found: ignore
+
+      - name: Lint contracts
+        run: npm run lint
+
+      - name: Root runtime audit
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Lint frontend
+        run: npm --prefix frontend run lint
+
+      - name: Test frontend transaction handling
+        run: npm --prefix frontend test
+
+      - name: Build frontend
+        run: npm run frontend:build
+
+      - name: Install Chromium for frontend smoke
+        run: npx playwright install --with-deps chromium
+
+      - name: Frontend visual smoke
+        run: npm run frontend:smoke
+
+      - name: Upload frontend smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-smoke-screenshots
+          path: artifacts/frontend-smoke/
+          if-no-files-found: ignore
+
+      - name: Frontend runtime audit
+        run: npm --prefix frontend audit --omit=dev --audit-level=moderate
+
+      - name: Root full audit
+        run: npm audit --audit-level=moderate
+
+      - name: Frontend full audit
+        run: npm --prefix frontend audit --audit-level=moderate

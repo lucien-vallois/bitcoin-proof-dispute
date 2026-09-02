@@ -1,0 +1,282 @@
+{
+  "contracts": {
+    "contracts/DisputeResolver.sol:DisputeResolver": {
+      "sourceName": "contracts/DisputeResolver.sol",
+      "contractName": "DisputeResolver",
+      "proxyChain": [],
+      "deployment": {
+        "min": 3875156,
+        "max": 3875156,
+        "avg": 3875156,
+        "median": 3875156,
+        "count": 76,
+        "runtimeSize": 16825
+      },
+      "functions": {
+        "activeDisputeCount": {
+          "min": 24090,
+          "max": 24090,
+          "avg": 24090,
+          "median": 24090,
+          "count": 6
+        },
+        "addOracle": {
+          "min": 85668,
+          "max": 85668,
+          "avg": 85668,
+          "median": 85668,
+          "count": 38
+        },
+        "cancelDispute": {
+          "min": 60287,
+          "max": 60287,
+          "avg": 60287,
+          "median": 60287,
+          "count": 3
+        },
+        "challengeProof": {
+          "min": 95002,
+          "max": 106085,
+          "avg": 98712,
+          "median": 95050,
+          "count": 3
+        },
+        "createDispute": {
+          "min": 867901,
+          "max": 1876865,
+          "avg": 968382,
+          "median": 928880,
+          "count": 57
+        },
+        "depositChallengerStake": {
+          "min": 88163,
+          "max": 88163,
+          "avg": 88163,
+          "median": 88163,
+          "count": 38
+        },
+        "disputeCounter": {
+          "min": 23804,
+          "max": 23804,
+          "avg": 23804,
+          "median": 23804,
+          "count": 1
+        },
+        "getDispute": {
+          "min": 49049,
+          "max": 49049,
+          "avg": 49049,
+          "median": 49049,
+          "count": 22
+        },
+        "getDisputeOracleConfig": {
+          "min": 25813,
+          "max": 25813,
+          "avg": 25813,
+          "median": 25813,
+          "count": 3
+        },
+        "getUserDisputeCount": {
+          "min": 23936,
+          "max": 23948,
+          "avg": 23942,
+          "median": 23942,
+          "count": 4
+        },
+        "getUserDisputes": {
+          "min": 25204,
+          "max": 31001,
+          "avg": 27629,
+          "median": 28331,
+          "count": 5
+        },
+        "getWithdrawable": {
+          "min": 24627,
+          "max": 24639,
+          "avg": 24633,
+          "median": 24627,
+          "count": 17
+        },
+        "isAuthorizedOracleForDispute": {
+          "min": 28682,
+          "max": 28682,
+          "avg": 28682,
+          "median": 28682,
+          "count": 5
+        },
+        "isOracle": {
+          "min": 24488,
+          "max": 24488,
+          "avg": 24488,
+          "median": 24488,
+          "count": 1
+        },
+        "MAX_ATTESTATION_AGE": {
+          "min": 21889,
+          "max": 21889,
+          "avg": 21889,
+          "median": 21889,
+          "count": 2
+        },
+        "pause": {
+          "min": 28085,
+          "max": 28085,
+          "avg": 28085,
+          "median": 28085,
+          "count": 6
+        },
+        "refundIfUnfunded": {
+          "min": 59779,
+          "max": 59779,
+          "avg": 59779,
+          "median": 59779,
+          "count": 2
+        },
+        "removeOracle": {
+          "min": 40772,
+          "max": 40772,
+          "avg": 40772,
+          "median": 40772,
+          "count": 30
+        },
+        "resolve": {
+          "min": 60169,
+          "max": 60169,
+          "avg": 60169,
+          "median": 60169,
+          "count": 4
+        },
+        "setRequiredAttestations": {
+          "min": 29066,
+          "max": 31866,
+          "avg": 29610,
+          "median": 29066,
+          "count": 36
+        },
+        "submitProof": {
+          "min": 139520,
+          "max": 1629507,
+          "avg": 751157,
+          "median": 709499,
+          "count": 22
+        },
+        "unpause": {
+          "min": 27695,
+          "max": 27695,
+          "avg": 27695,
+          "median": 27695,
+          "count": 1
+        },
+        "withdraw": {
+          "min": 37333,
+          "max": 37333,
+          "avg": 37333,
+          "median": 37333,
+          "count": 4
+        }
+      }
+    },
+    "contracts/test/Base58Test.sol:Base58Test": {
+      "sourceName": "contracts/test/Base58Test.sol",
+      "contractName": "Base58Test",
+      "proxyChain": [],
+      "deployment": {
+        "min": 840646,
+        "max": 840646,
+        "avg": 840646,
+        "median": 840646,
+        "count": 1,
+        "runtimeSize": 3642
+      },
+      "functions": {
+        "decodeCheck": {
+          "min": 627029,
+          "max": 704208,
+          "avg": 666143,
+          "median": 671815,
+          "count": 6
+        },
+        "isSupported": {
+          "min": 22396,
+          "max": 718913,
+          "avg": 353785,
+          "median": 259507,
+          "count": 5
+        },
+        "ownsKey": {
+          "min": 706608,
+          "max": 706608,
+          "avg": 706608,
+          "median": 706608,
+          "count": 1
+        }
+      }
+    },
+    "contracts/test/Bech32Test.sol:Bech32Test": {
+      "sourceName": "contracts/test/Bech32Test.sol",
+      "contractName": "Bech32Test",
+      "proxyChain": [],
+      "deployment": {
+        "min": 401400,
+        "max": 401400,
+        "avg": 401400,
+        "median": 401400,
+        "count": 1,
+        "runtimeSize": 1610
+      },
+      "functions": {
+        "decode": {
+          "min": 22600,
+          "max": 259961,
+          "avg": 90210,
+          "median": 24360,
+          "count": 7
+        }
+      }
+    },
+    "contracts/test/BitcoinVerifierHarness.sol:BitcoinVerifierHarness": {
+      "sourceName": "contracts/test/BitcoinVerifierHarness.sol",
+      "contractName": "BitcoinVerifierHarness",
+      "proxyChain": [],
+      "deployment": {
+        "min": 1086713,
+        "max": 1086713,
+        "avg": 1086713,
+        "median": 1086713,
+        "count": 1,
+        "runtimeSize": 4779
+      },
+      "functions": {
+        "verifyAddressOwnership": {
+          "min": 272060,
+          "max": 729219,
+          "avg": 426254,
+          "median": 313300,
+          "count": 10
+        }
+      }
+    },
+    "contracts/test/RejectingReceiver.sol:RejectingReceiver": {
+      "sourceName": "contracts/test/RejectingReceiver.sol",
+      "contractName": "RejectingReceiver",
+      "proxyChain": [],
+      "deployment": {
+        "min": 142167,
+        "max": 142167,
+        "avg": 142167,
+        "median": 142167,
+        "count": 1,
+        "runtimeSize": 411
+      },
+      "functions": {
+        "deposit": {
+          "min": 98377,
+          "max": 98377,
+          "avg": 98377,
+          "median": 98377,
+          "count": 1
+        }
+      }
+    }
+  }
+}

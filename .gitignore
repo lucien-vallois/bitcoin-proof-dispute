@@ -1,0 +1,41 @@
+node_modules/
+.env
+.env.local
+coverage/
+coverage.json
+typechain/
+typechain-types/
+
+# Hardhat files
+cache/
+artifacts/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local agent context (not part of the distributed source package)
+.claude/
+.qodo/
+AGENTS.md
+CLAUDE.md
+
+# Testing
+test-results/
+
+# Deploy artifacts (may contain addresses)
+deployments/
+
+# Generated proofs
+proofs.json
